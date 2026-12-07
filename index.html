@@ -4,7 +4,7 @@
 <head>
     <!-- Meta Tags -->
     <meta charset="UTF-8">
-    <meta name="description" content="A Front End Developer and Graphic Designer from Manila, Philippines.">
+    <meta name="description" content="Full-stack developer in Christchurch, New Zealand. Web apps that feel good to use and hold up underneath.">
     <meta name="keywords" content="Designer, Developer, Philippines, Manila, Graphic Designer, Front End Developer, Software Engineer, UI, UX, Illustrator">
     <meta property="og:title" content="Roald Ignacio - Front-End Designer, Geek, Hobbyist, Tech &amp; Game Enthusiast.">
     <meta property="og:site_name" content="Roald Ignacio">
@@ -71,18 +71,6 @@
 
             });
 
-            $(".qr-icon").on("click", function(e){
-                e.preventDefault();
-                $(".fullscreen").fadeIn();
-                $("body").css("overflow", "hidden");
-            });
-
-            $(".fullscreen .close-button").on("click", function(e){
-                e.preventDefault();
-                $(".fullscreen").fadeOut();
-                $("body").css("overflow", "visible");
-            });
-
         });
 
         if ($('window').width() < 768) {
@@ -113,12 +101,12 @@
                     <div class="row">
                         <a href="{{this.url}}" target="_blank">
               {{#if this.covers.[404]}}
-              <img class="portfolio-image" src="{{this.covers.[404]}}" alt="">
+              <img class="portfolio-image" src="{{this.covers.[404]}}" alt="{{this.name}}" loading="lazy">
               {{else}}
                   {{#if this.covers.[230]}}
-                  <img class="portfolio-image" src="{{this.covers.[230]}}" alt="">
+                  <img class="portfolio-image" src="{{this.covers.[230]}}" alt="{{this.name}}" loading="lazy">
                   {{else}}
-                  <img class="portfolio-image" src="{{this.covers.[202]}}" alt="">
+                  <img class="portfolio-image" src="{{this.covers.[202]}}" alt="{{this.name}}" loading="lazy">
                   {{/if}}
               {{/if}}
           </a>
@@ -143,14 +131,6 @@
 </head>
 
 <body>
-    <div class="fullscreen">
-        <a class="close-button" href="#"><i class="fa fa-close"></i></a>
-        <div class="content">
-            <p>Scan this QR code from your phone or tap it to call me</p>
-            <a href="tel:+64223968378"><img src="/images/vcf.png" alt="Jap's vCard QRCode"/></a>
-        </div>
-        
-    </div>
     <nav class="navbar navbar-default navbar-fixed-top">
         <div class="row">
             <div class="container-fluid">
@@ -163,7 +143,7 @@
               <span class="icon-bar"></span>
             </button>
 
-                    <a class="navbar-brand" href="#home">
+                    <a class="navbar-brand" href="#home" aria-label="Roald Ignacio, back to top">
                         <svg class="r-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 127.8 148.6" preserveAspectRatio="xMidYMid meet"><style type="text/css">
               	.logo-fill{fill:#777; opacity: 0.7; width: 20px;}
               </style><path class="logo-fill" d="M119.9 37.9L119.9 37.9l0 0c-0.2-1.2-0.5-2.4-0.8-3.5l-5.8-25.5L90.6 10c-4.5-0.9-9.6-1.4-15.2-1.4-14.3 0-27.2 3-27.7 3.2l-2.2 0.5-1.1 2L8.9 82.4 8.6 82.9l-0.1 0.6c-0.1 0.4-2.2 8.8-0.7 22.6 1.4 13.4 4.5 23.1 4.6 23.5l4.1 12.8 5.3-12.4 11.7-27.5c8.1 3.1 18.2 4.8 26.6 4.8 33.5 0 60.7-27.2 60.7-60.7C120.7 43.5 120.4 40.6 119.9 37.9zM13.3 84.7l35.6-68.1c0 0 12.6-3 26.6-3 11.1 0 23.1 1.9 30 8.9 8.9 8.9 2.5 25.6 2.5 25.6-5.9 16.7-34.2 23.2-44.2 27.4l16 22.4c0 0-3.4 1.6-11.1 2.4-1.2 0.1-2.4 0.2-3.6 0.2-5 0-9.6-0.9-9.6-0.9l-5-19.5-13.7 2-19.6 46c0 0-3-9.4-4.4-22.5C11.3 92.5 13.3 84.7 13.3 84.7z"/><path class="logo-fill" d="M89.7 44.4c4.5-15.4-25.8-11.9-30.1-12.7L40.5 70.8C40.5 70.8 84.4 62.3 89.7 44.4z"/></svg>
@@ -191,6 +171,7 @@
 
     <!-- Home -->
     <div id="home" class="home">
+        <p class="tagline">Full-stack developer in Christchurch. I build web apps that feel good to use and hold up underneath.</p>
         <a data-scroll href="#about" class="down-action">
             <div class="down-action-wrapper">
                 <i class="icon ion-ios-arrow-down"></i>
@@ -284,20 +265,12 @@
                             <div class="line"></div>
                             <div class="col-lg-6 col-lg-offset-3">
                                 <p>
-                                    Let’s get in touch! Want to discuss your ideas for a project? I would love to hear from you. Just contact me using the provided details below:
+                                    Find me on LinkedIn or GitHub.
                                 </p>
                                 <ul class="contact-list">
-                                    <li class="email"><a href="mailto:roaldjap@gmail.com?subject=Mail from your github page"><i class="fa fa-envelope"></i>roaldjap@gmail.com</a></li>
-                                    <!-- <li class="mobile"><i class="fa fa-mobile"></i> +63 906 553 9147 (PH)</li> -->
-                                    <li class="mobile"><a href="tel:+64223968378"><i class="fa fa-mobile"></i> +64 22 3968 378 (NZ)</a></li>
-                                    <li class="facebook"><a href="http://linkedin.com/in/roignacio" target="_blank"><i class="fa fa-linkedin-square"></i>linkedin.com/in/roignacio</a></li>
+                                    <li class="facebook"><a href="https://linkedin.com/in/roignacio" target="_blank" rel="noopener"><i class="fa fa-linkedin-square"></i>linkedin.com/in/roignacio</a></li>
+                                    <li class="github"><a href="https://github.com/roaldjap" target="_blank" rel="noopener"><i class="fa fa-github"></i>github.com/roaldjap</a></li>
                                 </ul>
-                                <div class="qr-icon">
-                                    
-                                    <svg id="_x31__x2C_5" enable-background="new 0 0 24 24" height="512" viewBox="0 0 24 24" width="512" xmlns="http://www.w3.org/2000/svg"><path d="m23.25 8.348c-.414 0-.75-.336-.75-.75v-4.848c0-.689-.561-1.25-1.25-1.25h-4.848c-.414 0-.75-.336-.75-.75s.336-.75.75-.75h4.848c1.517 0 2.75 1.233 2.75 2.75v4.848c0 .414-.336.75-.75.75z"/><path d="m.75 8.348c-.414 0-.75-.336-.75-.75v-4.848c0-1.517 1.233-2.75 2.75-2.75h4.848c.414 0 .75.336.75.75s-.336.75-.75.75h-4.848c-.689 0-1.25.561-1.25 1.25v4.848c0 .414-.336.75-.75.75z"/><path d="m21.25 24h-4.848c-.414 0-.75-.336-.75-.75s.336-.75.75-.75h4.848c.689 0 1.25-.561 1.25-1.25v-4.848c0-.414.336-.75.75-.75s.75.336.75.75v4.848c0 1.517-1.233 2.75-2.75 2.75z"/><path d="m7.598 24h-4.848c-1.517 0-2.75-1.233-2.75-2.75v-4.848c0-.414.336-.75.75-.75s.75.336.75.75v4.848c0 .689.561 1.25 1.25 1.25h4.848c.414 0 .75.336.75.75s-.336.75-.75.75z"/><path d="m9.5 11h-5.75c-.414 0-.75-.336-.75-.75v-6.5c0-.414.336-.75.75-.75h5.75c.414 0 .75.336.75.75v6.5c0 .414-.336.75-.75.75zm-5-1.5h4.25v-5h-4.25z"/><path d="m21.25 21h-6.5c-.414 0-.75-.336-.75-.75v-3.5c0-.414.336-.75.75-.75s.75.336.75.75v2.75h5v-4h-3.75c-.414 0-.75-.336-.75-.75s.336-.75.75-.75h4.5c.414 0 .75.336.75.75v5.5c0 .414-.336.75-.75.75z"/><path d="m20.25 9h-4.5c-.414 0-.75-.336-.75-.75v-4.5c0-.414.336-.75.75-.75h4.5c.414 0 .75.336.75.75v4.5c0 .414-.336.75-.75.75zm-3.75-1.5h3v-3h-3z"/><path d="m12.25 14h-8.5c-.414 0-.75-.336-.75-.75s.336-.75.75-.75h7.75v-7.75c0-.414.336-.75.75-.75s.75.336.75.75v8.5c0 .414-.336.75-.75.75z"/><path d="m14.75 14c-.414 0-.75-.336-.75-.75v-1.5c0-.414.336-.75.75-.75h5.5c.414 0 .75.336.75.75s-.336.75-.75.75h-4.75v.75c0 .414-.336.75-.75.75z"/><path d="m9.25 21h-5.5c-.414 0-.75-.336-.75-.75v-4c0-.414.336-.75.75-.75h5.5c.414 0 .75.336.75.75v4c0 .414-.336.75-.75.75zm-4.75-1.5h4v-2.5h-4z"/><path d="m11.75 19.021c.414 0 .75-.336.75-.75v-2.5c0-.414-.336-.75-.75-.75s-.75.335-.75.75v2.5c0 .414.336.75.75.75z"/></svg>
-
-                                    <p>Add me to your contacts</p>
-                                </div>
                             </div>
                         </div>
                     </div>
@@ -309,7 +282,7 @@
     <!-- Footer -->
     <footer>
         <p>
-            &copy; 2016 - Designed and Developed By <b>Roald Jap Ignacio</b>
+            &copy; 2026 - Designed and Developed By <b>Roald Jap Ignacio</b>
         </p>
     </footer>
 </body>
