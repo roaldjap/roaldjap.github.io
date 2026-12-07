@@ -1,11 +1,19 @@
-# Portfolio
+# Roald Ignacio
 
-1. Install the dependencies by executing `npm i` on your shell:
-2. then, `npm start` to run the server. By default it uses `localhost:8080` for URL.
+Personal site for Roald Ignacio, a full-stack developer in Christchurch, NZ.
 
-Enjoy! 😊😎
+Static files. No build step. GitHub Pages serves this directory as-is.
 
-To see demo: https://roaldjap.github.io/
+## Local preview
 
-----------
-© Copyright 2020 - Roald Jap Ignacio
+```bash
+npx --yes serve .
+```
+
+Any static server works, for example `python3 -m http.server 4173`.
+
+## Design
+
+Visual rules live in `design-system/roald-ignacio/MASTER.md` (UI UX Pro Max). The home page overrides are in `design-system/roald-ignacio/pages/home.md`.
+
+`robots.bak` is intentionally not named `robots.txt`.

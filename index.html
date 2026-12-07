@@ -1,317 +1,216 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <!-- Meta Tags -->
-    <meta charset="UTF-8">
-    <meta name="description" content="A Front End Developer and Graphic Designer from Manila, Philippines.">
-    <meta name="keywords" content="Designer, Developer, Philippines, Manila, Graphic Designer, Front End Developer, Software Engineer, UI, UX, Illustrator">
-    <meta property="og:title" content="Roald Ignacio - Front-End Designer, Geek, Hobbyist, Tech &amp; Game Enthusiast.">
-    <meta property="og:site_name" content="Roald Ignacio">
-    <meta property="og:url" content="http://roaldjap.github.io/">
-    <meta property="og:description" content="I stand for both design and code and it is my passion to create beautiful &amp; develop interfaces">
-    <meta property="og:type" content="website">
-    <meta property="og:locale" content="en_US">
-    <meta property="og:image" content="http://roaldjap.github.io/images/thumbnail.jpg">
-    <meta property="fb:app_id" content="204371479984242">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-
-    <title>Roald Ignacio - Full Stack Developer, Front-End Designer, Geek, Hobbyist, Tech &amp; Game Enthusiast in New Zealand</title>
-    <link rel="canonical" href="https://roaldjap.github.io/">
-
-    <!-- Favicon -->
-    <link rel="apple-touch-icon" sizes="180x180" href="images/favicons/apple-touch-icon.png">
-    <link rel="icon" type="image/png" href="images/favicons/favicon-32x32.png" sizes="32x32">
-    <link rel="icon" type="image/png" href="images/favicons/favicon-16x16.png" sizes="16x16">
-    <link rel="manifest" href="images/favicons//manifest.json">
-    <link rel="mask-icon" href="images/favicons//safari-pinned-tab.svg" color="#5bbad5">
-    <meta name="theme-color" content="#ffffff">
-
-    <!-- Font -->
-    <link href="https://fonts.googleapis.com/css?family=Libre+Baskerville:400,400i,700|Montserrat:400,700|Open+Sans:300,400" rel="stylesheet">
-
-    <!-- Stylesheet  -->
-    <link rel="stylesheet" href="bower_components/bootstrap/dist/css/bootstrap.min.css" media="screen" title="no title" charset="utf-8">
-    <link rel="stylesheet" href="bower_components/font-awesome/css/font-awesome.min.css" media="screen" title="no title" charset="utf-8">
-    <link rel="stylesheet" href="bower_components/Ionicons/css/ionicons.min.css" media="screen" title="no title">
-    <link rel="stylesheet" href="css/style.min.css" media="screen" title="no title" charset="utf-8">
-
-    <!-- Script -->
-    <script type="text/javascript" src="bower_components/jquery/dist/jquery.min.js"></script>
-    <script type="text/javascript" src="bower_components/bootstrap/dist/js/bootstrap.min.js"></script>
-    <script src="bower_components/smooth-scroll/dist/js/smooth-scroll.js"></script>
-    <script type="text/javascript" src="bower_components/handlebars/handlebars.min.js"></script>
-    <script type="text/javascript" src="js/behance/be.js"></script>
-
-    <!-- Initialize -->
-    <script type="text/javascript">
-        $(document).ready(function() {
-            smoothScroll.init();
-
-            function setProjectTemplate() {
-                var source = $("#entry-template").html(); // init handlebar template
-                var template = Handlebars.compile(source); // compile handlebar template
-                var results = JSON.parse(sessionStorage.getItem('behanceProjects')); // fetch from localStorage
-                var entryData = template(results); // insert json object to handlebar template
-                $('#entry-data').html(entryData); // add the compiled handlebar template to actual desitnation of markup
-            }
-
-            $.getJSON( "https://roaldjap.herokuapp.com/", function(data){
-
-              if (sessionStorage.getItem('behanceProjects')) {
-                  setProjectTemplate();
-                  console.log("Retrieve data from Local Storage.");
-              } else {
-                  var results = JSON.stringify(data);
-                  sessionStorage.setItem('behanceProjects', results);
-                  setProjectTemplate();
-                  console.log("Saved new JSON file.");
-              };
-
-            });
-
-            $(".qr-icon").on("click", function(e){
-                e.preventDefault();
-                $(".fullscreen").fadeIn();
-                $("body").css("overflow", "hidden");
-            });
-
-            $(".fullscreen .close-button").on("click", function(e){
-                e.preventDefault();
-                $(".fullscreen").fadeOut();
-                $("body").css("overflow", "visible");
-            });
-
-        });
-
-        if ($('window').width() < 768) {
-
-            $('nav #navbar a').on('click', function() {
-                $('.navbar-toggle').click(); //bootstrap 3.x by Richard
-            });
-
-        }
-
-        $(window).scroll(function() {
-            var wH = $(window).height() - 10,
-                wS = $(this).scrollTop();
-            if (wS > wH) {
-                $('nav,#navbar').addClass('-shaded');
-            } else {
-                $('nav,#navbar').removeClass('-shaded');
-            }
-        });
-    </script>
-
-    <!-- Entry Template -->
-    <script id="entry-template" type="text/x-handlebars-template">
-        {{#each projects}}
-        <div class="portfolio-content">
-            <div class="col-lg-4 col-md-6 col-sm-6 col-xs-12">
-                <figure class="portfolio-cover" title="{{this.name}}">
-                    <div class="row">
-                        <a href="{{this.url}}" target="_blank">
-              {{#if this.covers.[404]}}
-              <img class="portfolio-image" src="{{this.covers.[404]}}" alt="">
-              {{else}}
-                  {{#if this.covers.[230]}}
-                  <img class="portfolio-image" src="{{this.covers.[230]}}" alt="">
-                  {{else}}
-                  <img class="portfolio-image" src="{{this.covers.[202]}}" alt="">
-                  {{/if}}
-              {{/if}}
-          </a>
-                    </div>
-                </figure>
-                <div class="portfolio-overlay">
-                    <h4 class="portfolio-title">{{this.name}}</h4>
-                    <div class="portfolio-fields">
-                        <ul class="field-list">
-                            {{#each this.fields}}
-                            <li class="field-item">{{this}}</li>
-                            {{/each}}
-                        </ul>
-                    </div>
-                    <a class="btn btn-default" href="{{this.url}}" target="_blank">View More</a>
-                </div>
-            </div>
-        </div>
-        {{/each}}
-    </script>
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Roald Ignacio — Full-stack developer in Christchurch, NZ</title>
+  <meta name="description" content="Roald Ignacio is a full-stack developer in Christchurch, NZ. He builds web apps end to end, from the interface to the API.">
+  <link rel="canonical" href="https://roaldjap.github.io/">
+  <meta name="theme-color" content="#FAFAFA">
+  <meta property="og:title" content="Roald Ignacio — Full-stack developer in Christchurch, NZ">
+  <meta property="og:site_name" content="Roald Ignacio">
+  <meta property="og:url" content="https://roaldjap.github.io/">
+  <meta property="og:description" content="Roald Ignacio is a full-stack developer in Christchurch, NZ. He builds web apps end to end, from the interface to the API.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_NZ">
+  <meta property="og:image" content="https://roaldjap.github.io/images/og.webp">
+  <meta property="og:image:type" content="image/webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Roald Ignacio, full-stack developer in Christchurch, NZ">
+  <meta property="og:image" content="https://roaldjap.github.io/images/og.avif">
+  <meta property="og:image:type" content="image/avif">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Roald Ignacio, full-stack developer in Christchurch, NZ">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Roald Ignacio — Full-stack developer in Christchurch, NZ">
+  <meta name="twitter:description" content="Roald Ignacio is a full-stack developer in Christchurch, NZ. He builds web apps end to end, from the interface to the API.">
+  <meta name="twitter:image" content="https://roaldjap.github.io/images/og.webp">
+  <meta name="twitter:image:alt" content="Roald Ignacio, full-stack developer in Christchurch, NZ">
+  <link rel="icon" href="images/favicons/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="images/favicons/favicon-32x32.png" sizes="32x32">
+  <link rel="icon" type="image/png" href="images/favicons/favicon-16x16.png" sizes="16x16">
+  <link rel="apple-touch-icon" href="images/favicons/apple-touch-icon.png">
+  <link rel="manifest" href="images/favicons/manifest.json">
+  <link rel="mask-icon" href="images/favicons/safari-pinned-tab.svg" color="#2563EB">
+  <link rel="preload" href="fonts/archivo-latin-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.add("js");
+      var stored = null;
+      try { stored = localStorage.getItem("theme"); } catch (err) {}
+      var theme = stored === "light" || stored === "dark" ? stored : "light";
+      try {
+        if (stored !== "light" && stored !== "dark" && matchMedia("(prefers-color-scheme: dark)").matches) theme = "dark";
+      } catch (err) {}
+      root.setAttribute("data-theme", theme);
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute("content", theme === "dark" ? "#09090B" : "#FAFAFA");
+    })();
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Roald Ignacio",
+    "jobTitle": "Full-stack developer",
+    "url": "https://roaldjap.github.io/",
+    "homeLocation": {
+      "@type": "Place",
+      "name": "Christchurch, New Zealand"
+    },
+    "sameAs": [
+      "https://linkedin.com/in/roignacio",
+      "https://github.com/roaldjap"
+    ]
+  }
+  </script>
 </head>
-
 <body>
-    <div class="fullscreen">
-        <a class="close-button" href="#"><i class="fa fa-close"></i></a>
-        <div class="content">
-            <p>Scan this QR code from your phone or tap it to call me</p>
-            <a href="tel:+64223968378"><img src="/images/vcf.png" alt="Jap's vCard QRCode"/></a>
-        </div>
-        
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="progress" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top">
+        <span class="mark" aria-hidden="true"></span>
+        <span class="brand-name">Roald Ignacio</span>
+      </a>
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#about">About</a></li>
+          <li class="nav-linkedin"><a href="https://linkedin.com/in/roignacio" rel="me noopener noreferrer" target="_blank">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></li>
+        </ul>
+      </nav>
+      <div class="header-tools">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false" aria-label="Switch to dark theme">Dark</button>
+        <a class="btn btn-primary header-linkedin" href="https://linkedin.com/in/roignacio" rel="me noopener noreferrer" target="_blank">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
+      </div>
     </div>
-    <nav class="navbar navbar-default navbar-fixed-top">
-        <div class="row">
-            <div class="container-fluid">
+  </header>
 
-                <div class="navbar-header">
-                    <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar">
-              <span class="sr-only">Toggle navigation</span>
-              <span class="icon-bar"></span>
-              <span class="icon-bar"></span>
-              <span class="icon-bar"></span>
-            </button>
-
-                    <a class="navbar-brand" href="#home">
-                        <svg class="r-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 127.8 148.6" preserveAspectRatio="xMidYMid meet"><style type="text/css">
-              	.logo-fill{fill:#777; opacity: 0.7; width: 20px;}
-              </style><path class="logo-fill" d="M119.9 37.9L119.9 37.9l0 0c-0.2-1.2-0.5-2.4-0.8-3.5l-5.8-25.5L90.6 10c-4.5-0.9-9.6-1.4-15.2-1.4-14.3 0-27.2 3-27.7 3.2l-2.2 0.5-1.1 2L8.9 82.4 8.6 82.9l-0.1 0.6c-0.1 0.4-2.2 8.8-0.7 22.6 1.4 13.4 4.5 23.1 4.6 23.5l4.1 12.8 5.3-12.4 11.7-27.5c8.1 3.1 18.2 4.8 26.6 4.8 33.5 0 60.7-27.2 60.7-60.7C120.7 43.5 120.4 40.6 119.9 37.9zM13.3 84.7l35.6-68.1c0 0 12.6-3 26.6-3 11.1 0 23.1 1.9 30 8.9 8.9 8.9 2.5 25.6 2.5 25.6-5.9 16.7-34.2 23.2-44.2 27.4l16 22.4c0 0-3.4 1.6-11.1 2.4-1.2 0.1-2.4 0.2-3.6 0.2-5 0-9.6-0.9-9.6-0.9l-5-19.5-13.7 2-19.6 46c0 0-3-9.4-4.4-22.5C11.3 92.5 13.3 84.7 13.3 84.7z"/><path class="logo-fill" d="M89.7 44.4c4.5-15.4-25.8-11.9-30.1-12.7L40.5 70.8C40.5 70.8 84.4 62.3 89.7 44.4z"/></svg>
-                    </a>
-                </div>
-                <div id="navbar" class="navbar-collapse collapse" aria-expanded="false" style="height: 1px;">
-                    <ul id="navbar" class="nav navbar-nav navbar-right">
-                        <li>
-                            <a data-scroll href="#home">Home</a>
-                        </li>
-                        <li>
-                            <a data-scroll href="#about">About</a>
-                        </li>
-                        <li>
-                            <a data-scroll href="#work">Work</a>
-                        </li>
-                        <li>
-                            <a data-scroll href="#contact">Contact</a>
-                        </li>
-                    </ul>
-                </div>
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="wrap">
+        <div class="hero-grid">
+          <div>
+            <p class="eyebrow">Full-stack · Christchurch, NZ</p>
+            <h1 id="hero-title">Roald<br>Ignacio</h1>
+            <p class="lede">Roald Ignacio. Full-stack developer in Christchurch, NZ. I build web apps end to end, from the interface to the API.</p>
+            <div class="actions">
+              <a class="btn btn-primary" href="#projects">See projects</a>
+              <a class="btn btn-secondary" href="https://linkedin.com/in/roignacio" rel="me noopener noreferrer" target="_blank">
+                LinkedIn
+                <span class="sr-only"> (opens in a new tab)</span>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path fill="currentColor" d="M14 4h6v6h-2V7.4l-7.3 7.3-1.4-1.4L16.6 6H14V4zM6 6h5v2H8v8h8v-3h2v5H6V6z"/>
+                </svg>
+              </a>
             </div>
+          </div>
+          <div class="hero-panel" aria-hidden="true">
+            <p class="panel-kicker">End to end</p>
+            <div class="panel-stack">
+              <p>Interface</p>
+              <p>API</p>
+            </div>
+          </div>
         </div>
-    </nav>
+        <dl class="meta-row">
+          <div>
+            <dt>Role</dt>
+            <dd>Full-stack developer</dd>
+          </div>
+          <div>
+            <dt>Based</dt>
+            <dd>Christchurch, NZ</dd>
+          </div>
+          <div>
+            <dt>Scope</dt>
+            <dd>Interface to API</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
 
-    <!-- Home -->
-    <div id="home" class="home">
-        <a data-scroll href="#about" class="down-action">
-            <div class="down-action-wrapper">
-                <i class="icon ion-ios-arrow-down"></i>
-                <span class="text">Scroll to See More</span>
-            </div>
-        </a>
-    </div>
-
-    <!-- About -->
-    <div id="about" class="about">
-        <div class="row">
-            <div class="container">
-                <div class="row">
-                    <div class="col-lg-12">
-                        <h1>Everything About Me</h1>
-                        <div class="line"></div>
-                    </div>
-                </div>
-
-                <div class="row">
-                    <div class="col-lg-3">
-                        <div class="left-column">
-                            <p>Hello, I’m Roald Ignacio, <span class="strike">Front-End Developer / Designer based in Manila, Philippines.</span> <br>Full-Stack Developer in Christchurch, New Zealand <br/>I am working on Software Engineering / IT Industry</p>
-                        </div>
-                    </div>
-                    <div class="col-lg-7">
-                        <div class="right-column">
-                            <p>Arts, Design, Games & Technology are my interests. It gives me inspiration to create awesome ideas.</p>
-                            <p>I stand for both design and code and it is my passion to create &amp; develop functional interfaces.</p>
-                            
-                            <p>Using my strong professional background, I can help and deliver to bring out the best value for your business.</p>
-
-                            <p>You can contact me anytime <a data-scroll href="#contact">here</a></p>
-                        </div>
-                    </div>
-                </div>
-            </div>
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">02 — Projects</p>
+          <h2 id="projects-title">Projects</h2>
+          <p>These slots are empty on purpose. Real projects will replace the placeholders.</p>
         </div>
-    </div>
+        <ol class="project-grid">
+          <li>
+            <article class="project-card">
+              <p class="card-kicker">Placeholder 01</p>
+              <div class="card-art" aria-hidden="true"></div>
+              <h3>Project coming soon</h3>
+              <p>This card is a placeholder. Nothing is published in this slot yet.</p>
+            </article>
+          </li>
+          <li>
+            <article class="project-card">
+              <p class="card-kicker">Placeholder 02</p>
+              <div class="card-art" aria-hidden="true"></div>
+              <h3>Project coming soon</h3>
+              <p>This card is a placeholder. Nothing is published in this slot yet.</p>
+            </article>
+          </li>
+          <li>
+            <article class="project-card">
+              <p class="card-kicker">Placeholder 03</p>
+              <div class="card-art" aria-hidden="true"></div>
+              <h3>Project coming soon</h3>
+              <p>This card is a placeholder. Nothing is published in this slot yet.</p>
+            </article>
+          </li>
+        </ol>
+      </div>
+    </section>
 
-    <!-- Work -->
-    <div id="work" class="work">
-        <div class="row">
-            <div class="container">
-
-                <div class="row">
-                    <div class="col-lg-12">
-                        <h1>My Crafts</h1>
-                        <div class="line"></div>
-                        <div class="row">
-                            <div class="col-lg-3 col-md-3">
-                                <p class="description">
-                                    My projects are ranging from <em><u>"programming"</u></em> up to graphic design.
-                                </p>
-                                <br>
-                                <p>
-                                    You can follow me on:
-                                    <ul class="follow-links">
-                                        <li><a href="http://github.com/roaldjap" target="_blank"><i class="fa fa-github"></i>Github</a></li>
-                                        <li><a href="http://www.behance.net/roaldjap" target="_blank"><i class="fa fa-behance-square"></i>Behance</a></li>
-                                    </ul>
-                                </p>
-                            </div>
-                            <div class="col-lg-9 col-md-9">
-                                <div id="entry-data">
-                                    <div class="loading-gallery">
-                                        <p class="text-center">
-                                            Loading latest projects from Behance...
-                                        </p>
-                                        <span class="cssload-loader"><span class="cssload-loader-inner"></span></span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="wrap about-grid">
+        <div>
+          <p class="eyebrow">03 — About</p>
+          <h2 id="about-title">About</h2>
+          <p class="about-copy">I'm Roald, a full-stack developer in Christchurch, New Zealand. I started in front-end and design, and now I work across the stack, so I care about how an app feels and how it's built. I'm always up for talking about web apps, design, or games. Find me on <a href="https://linkedin.com/in/roignacio" rel="me noopener noreferrer" target="_blank">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>.</p>
         </div>
-    </div>
-
-    <!-- Contact -->
-    <div id="contact" class="contact">
-        <div class="diamonds"></div>
-        <div class="content">
-            <div class="row">
-                <div class="container">
-                    <div class="row">
-                        <div class="col-lg-12">
-                            <h1>CONTACT</h1>
-                            <div class="line"></div>
-                            <div class="col-lg-6 col-lg-offset-3">
-                                <p>
-                                    Let’s get in touch! Want to discuss your ideas for a project? I would love to hear from you. Just contact me using the provided details below:
-                                </p>
-                                <ul class="contact-list">
-                                    <li class="email"><a href="mailto:roaldjap@gmail.com?subject=Mail from your github page"><i class="fa fa-envelope"></i>roaldjap@gmail.com</a></li>
-                                    <!-- <li class="mobile"><i class="fa fa-mobile"></i> +63 906 553 9147 (PH)</li> -->
-                                    <li class="mobile"><a href="tel:+64223968378"><i class="fa fa-mobile"></i> +64 22 3968 378 (NZ)</a></li>
-                                    <li class="facebook"><a href="http://linkedin.com/in/roignacio" target="_blank"><i class="fa fa-linkedin-square"></i>linkedin.com/in/roignacio</a></li>
-                                </ul>
-                                <div class="qr-icon">
-                                    
-                                    <svg id="_x31__x2C_5" enable-background="new 0 0 24 24" height="512" viewBox="0 0 24 24" width="512" xmlns="http://www.w3.org/2000/svg"><path d="m23.25 8.348c-.414 0-.75-.336-.75-.75v-4.848c0-.689-.561-1.25-1.25-1.25h-4.848c-.414 0-.75-.336-.75-.75s.336-.75.75-.75h4.848c1.517 0 2.75 1.233 2.75 2.75v4.848c0 .414-.336.75-.75.75z"/><path d="m.75 8.348c-.414 0-.75-.336-.75-.75v-4.848c0-1.517 1.233-2.75 2.75-2.75h4.848c.414 0 .75.336.75.75s-.336.75-.75.75h-4.848c-.689 0-1.25.561-1.25 1.25v4.848c0 .414-.336.75-.75.75z"/><path d="m21.25 24h-4.848c-.414 0-.75-.336-.75-.75s.336-.75.75-.75h4.848c.689 0 1.25-.561 1.25-1.25v-4.848c0-.414.336-.75.75-.75s.75.336.75.75v4.848c0 1.517-1.233 2.75-2.75 2.75z"/><path d="m7.598 24h-4.848c-1.517 0-2.75-1.233-2.75-2.75v-4.848c0-.414.336-.75.75-.75s.75.336.75.75v4.848c0 .689.561 1.25 1.25 1.25h4.848c.414 0 .75.336.75.75s-.336.75-.75.75z"/><path d="m9.5 11h-5.75c-.414 0-.75-.336-.75-.75v-6.5c0-.414.336-.75.75-.75h5.75c.414 0 .75.336.75.75v6.5c0 .414-.336.75-.75.75zm-5-1.5h4.25v-5h-4.25z"/><path d="m21.25 21h-6.5c-.414 0-.75-.336-.75-.75v-3.5c0-.414.336-.75.75-.75s.75.336.75.75v2.75h5v-4h-3.75c-.414 0-.75-.336-.75-.75s.336-.75.75-.75h4.5c.414 0 .75.336.75.75v5.5c0 .414-.336.75-.75.75z"/><path d="m20.25 9h-4.5c-.414 0-.75-.336-.75-.75v-4.5c0-.414.336-.75.75-.75h4.5c.414 0 .75.336.75.75v4.5c0 .414-.336.75-.75.75zm-3.75-1.5h3v-3h-3z"/><path d="m12.25 14h-8.5c-.414 0-.75-.336-.75-.75s.336-.75.75-.75h7.75v-7.75c0-.414.336-.75.75-.75s.75.336.75.75v8.5c0 .414-.336.75-.75.75z"/><path d="m14.75 14c-.414 0-.75-.336-.75-.75v-1.5c0-.414.336-.75.75-.75h5.5c.414 0 .75.336.75.75s-.336.75-.75.75h-4.75v.75c0 .414-.336.75-.75.75z"/><path d="m9.25 21h-5.5c-.414 0-.75-.336-.75-.75v-4c0-.414.336-.75.75-.75h5.5c.414 0 .75.336.75.75v4c0 .414-.336.75-.75.75zm-4.75-1.5h4v-2.5h-4z"/><path d="m11.75 19.021c.414 0 .75-.336.75-.75v-2.5c0-.414-.336-.75-.75-.75s-.75.335-.75.75v2.5c0 .414.336.75.75.75z"/></svg>
-
-                                    <p>Add me to your contacts</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+        <aside class="facts" aria-label="At a glance">
+          <dl>
+            <div>
+              <dt>Role</dt>
+              <dd>Full-stack developer</dd>
             </div>
-        </div>
-    </div>
+            <div>
+              <dt>Based</dt>
+              <dd>Christchurch, New Zealand</dd>
+            </div>
+            <div>
+              <dt>Interests</dt>
+              <dd>Web apps, design, games</dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+  </main>
 
-    <!-- Footer -->
-    <footer>
-        <p>
-            &copy; 2016 - Designed and Developed By <b>Roald Jap Ignacio</b>
-        </p>
-    </footer>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>&copy; <span id="year">2026</span> Roald Ignacio</p>
+      <p class="footer-note">Full-stack developer in Christchurch, NZ</p>
+      <ul class="footer-nav">
+        <li><a href="#top">Back to top</a></li>
+        <li><a href="https://linkedin.com/in/roignacio" rel="me noopener noreferrer" target="_blank">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></li>
+        <li><a href="https://github.com/roaldjap" rel="me noopener noreferrer" target="_blank">GitHub<span class="sr-only"> (opens in a new tab)</span></a></li>
+      </ul>
+    </div>
+  </footer>
+  <script src="js/site.js" defer></script>
 </body>
-
 </html>
