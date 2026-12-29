@@ -1,0 +1,204 @@
+/*
+  Japchae Gaming link-in-bio — layout skeleton.
+
+  THEME PLUG-IN
+  -------------
+  Replace the custom properties in :root when the brand spec arrives.
+  Keep the property names so the rest of this file does not need to change.
+
+  Fonts: drop files in assets/fonts/, add @font-face rules below, then
+  update --font-headline, --font-secondary, and --font-body.
+
+  Logo / favicon / OG image paths live in index.html, not here.
+*/
+
+/*
+@font-face {
+  font-family: "Japchae Headline";
+  src: url("assets/fonts/headline.woff2") format("woff2");
+  font-weight: 800;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Japchae Secondary";
+  src: url("assets/fonts/secondary.woff2") format("woff2");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Japchae Body";
+  src: url("assets/fonts/body.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+*/
+
+:root {
+  /* Colour — placeholder neutrals until the brand palette is dropped in */
+  --color-bg: #1a1a1a;
+  --color-bg-elevated: #242424;
+  --color-surface: #2c2c2c;
+  --color-text: #f2f2f2;
+  --color-text-muted: #c8c8c8;
+  --color-accent: #b0b0b0;
+  --color-accent-contrast: #111111;
+  --color-border: #4a4a4a;
+  --color-focus: #ffffff;
+  --color-live: #d0d0d0;
+
+  /* Type — system stacks until self-hosted fonts are added */
+  --font-headline: system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-secondary: system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-body: system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-weight-headline: 800;
+  --font-weight-secondary: 700;
+  --font-style-headline: italic;
+  --letter-spacing-headline: 0.04em;
+
+  /* Layout */
+  --content-max-width: 28rem;
+  --page-pad-x: 1.25rem;
+  --page-pad-y: 2rem;
+  --space-stack: 1rem;
+  --logo-size: 6rem;
+  --button-min-height: 3.5rem;
+  --button-radius: 0.75rem;
+  --button-gap: 0.75rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.page {
+  width: min(100%, var(--content-max-width));
+  margin: 0 auto;
+  padding: var(--page-pad-y) var(--page-pad-x) 3rem;
+}
+
+.site-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-stack);
+  margin-bottom: 1.75rem;
+}
+
+.logo {
+  width: var(--logo-size);
+  height: var(--logo-size);
+  object-fit: contain;
+}
+
+.brand-name {
+  margin: 0;
+  font-family: var(--font-headline);
+  font-weight: var(--font-weight-headline);
+  font-style: var(--font-style-headline);
+  font-size: clamp(1.5rem, 6vw, 2rem);
+  letter-spacing: var(--letter-spacing-headline);
+  text-transform: uppercase;
+  line-height: 1.15;
+}
+
+.bio {
+  margin: 0;
+  max-width: 22rem;
+  color: var(--color-text-muted);
+  font-family: var(--font-secondary);
+  font-weight: var(--font-weight-secondary);
+  font-size: 1.05rem;
+}
+
+.link-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--button-gap);
+}
+
+.link-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--button-min-height);
+  padding: 0.85rem 1.1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--button-radius);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-family: var(--font-secondary);
+  font-weight: var(--font-weight-secondary);
+  font-size: 1.05rem;
+  text-align: center;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.link-button:hover {
+  background: var(--color-bg-elevated);
+  border-color: var(--color-accent);
+}
+
+.link-button:focus {
+  outline: none;
+}
+
+.link-button:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+.link-button--live {
+  border-color: var(--color-live);
+}
+
+.site-footer {
+  margin-top: 2rem;
+  text-align: center;
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+}
+
+/* Desktop: keep the same column, give it a bit more air */
+@media (min-width: 48rem) {
+  :root {
+    --page-pad-y: 3.5rem;
+    --logo-size: 7rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
